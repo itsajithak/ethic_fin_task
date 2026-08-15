@@ -1,8 +1,8 @@
+import 'package:ethic_fin_task/data/models/github_repo.dart';
+import 'package:ethic_fin_task/data/models/github_user.dart';
+import 'package:ethic_fin_task/data/services/local_storage_service.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:ethich_finc_task/data/models/github_user.dart';
-import 'package:ethich_finc_task/data/models/github_repo.dart';
-import 'package:ethich_finc_task/data/services/local_storage_service.dart';
 
 void main() {
   group('Models Parsing Tests', () {
@@ -18,7 +18,7 @@ void main() {
         'public_repos': 8,
         'company': 'GitHub',
         'location': 'San Francisco',
-        'html_url': 'https://github.com/octocat'
+        'html_url': 'https://github.com/octocat',
       };
 
       final user = GithubUser.fromJson(json);
@@ -43,7 +43,7 @@ void main() {
         'language': 'Dart',
         'updated_at': '2011-01-26T19:01:12Z',
         'html_url': 'https://github.com/octocat/hello-world',
-        'forks_count': 15
+        'forks_count': 15,
       };
 
       final repo = GithubRepo.fromJson(json);
@@ -63,7 +63,7 @@ void main() {
 
     setUp(() async {
       SharedPreferences.setMockInitialValues({
-        'recent_searches': ['user1', 'user2', 'user3', 'user4', 'user5']
+        'recent_searches': ['user1', 'user2', 'user3', 'user4', 'user5'],
       });
       final prefs = await SharedPreferences.getInstance();
       storageService = LocalStorageService(prefs);
@@ -74,23 +74,29 @@ void main() {
       expect(searches, ['user1', 'user2', 'user3', 'user4', 'user5']);
     });
 
-    test('saveSearch inserts at the beginning and keeps maximum 5 searches', () async {
-      final updated = await storageService.saveSearch('newUser');
-      
-      expect(updated.first, 'newUser');
-      expect(updated.length, 5);
-      // 'user5' (the oldest one) should have been evicted
-      expect(updated, ['newUser', 'user1', 'user2', 'user3', 'user4']);
-    });
+    test(
+      'saveSearch inserts at the beginning and keeps maximum 5 searches',
+      () async {
+        final updated = await storageService.saveSearch('newUser');
 
-    test('saveSearch removes case-insensitive duplicates and puts search at top', () async {
-      // 'user3' is already in the list
-      final updated = await storageService.saveSearch('USER3');
-      
-      expect(updated.first, 'USER3');
-      expect(updated.length, 5);
-      expect(updated, ['USER3', 'user1', 'user2', 'user4', 'user5']);
-    });
+        expect(updated.first, 'newUser');
+        expect(updated.length, 5);
+        // 'user5' (the oldest one) should have been evicted
+        expect(updated, ['newUser', 'user1', 'user2', 'user3', 'user4']);
+      },
+    );
+
+    test(
+      'saveSearch removes case-insensitive duplicates and puts search at top',
+      () async {
+        // 'user3' is already in the list
+        final updated = await storageService.saveSearch('USER3');
+
+        expect(updated.first, 'USER3');
+        expect(updated.length, 5);
+        expect(updated, ['USER3', 'user1', 'user2', 'user4', 'user5']);
+      },
+    );
 
     test('clearRecentSearches wipes out history', () async {
       final updated = await storageService.clearRecentSearches();

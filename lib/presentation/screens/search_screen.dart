@@ -1,11 +1,11 @@
-import 'package:ethich_finc_task/core/theme/app_theme.dart';
-import 'package:ethich_finc_task/data/models/github_user.dart';
-import 'package:ethich_finc_task/logic/blocs/github_search/github_search_bloc.dart';
-import 'package:ethich_finc_task/logic/blocs/github_search/github_search_event.dart';
-import 'package:ethich_finc_task/logic/blocs/github_search/github_search_state.dart';
-import 'package:ethich_finc_task/presentation/widgets/glass_card.dart';
-import 'package:ethich_finc_task/presentation/widgets/shimmer_loading.dart';
-import 'package:ethich_finc_task/presentation/widgets/state_widgets.dart';
+import 'package:ethic_fin_task/core/theme/app_theme.dart';
+import 'package:ethic_fin_task/data/models/github_user.dart';
+import 'package:ethic_fin_task/logic/blocs/github_search/github_search_bloc.dart';
+import 'package:ethic_fin_task/logic/blocs/github_search/github_search_event.dart';
+import 'package:ethic_fin_task/logic/blocs/github_search/github_search_state.dart';
+import 'package:ethic_fin_task/presentation/widgets/glass_card.dart';
+import 'package:ethic_fin_task/presentation/widgets/shimmer_loading.dart';
+import 'package:ethic_fin_task/presentation/widgets/state_widgets.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 

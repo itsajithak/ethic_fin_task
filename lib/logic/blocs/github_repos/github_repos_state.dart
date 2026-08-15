@@ -1,4 +1,5 @@
-import 'package:ethich_finc_task/data/models/github_repo.dart';
+import 'package:ethic_fin_task/data/models/github_repo.dart';
+
 import 'github_repos_event.dart';
 
 abstract class GithubReposState {
@@ -17,15 +18,9 @@ class GithubReposSuccess extends GithubReposState {
   final List<GithubRepo> repos;
   final SortBy sortBy;
 
-  const GithubReposSuccess({
-    required this.repos,
-    required this.sortBy,
-  });
+  const GithubReposSuccess({required this.repos, required this.sortBy});
 
-  GithubReposSuccess copyWith({
-    List<GithubRepo>? repos,
-    SortBy? sortBy,
-  }) {
+  GithubReposSuccess copyWith({List<GithubRepo>? repos, SortBy? sortBy}) {
     return GithubReposSuccess(
       repos: repos ?? this.repos,
       sortBy: sortBy ?? this.sortBy,

@@ -1,6 +1,7 @@
 import 'dart:ui';
+
+import 'package:ethic_fin_task/core/theme/app_theme.dart';
 import 'package:flutter/material.dart';
-import 'package:ethich_finc_task/core/theme/app_theme.dart';
 
 class GlassCard extends StatelessWidget {
   final Widget child;
@@ -21,8 +22,8 @@ class GlassCard extends StatelessWidget {
     Widget cardContent = Container(
       padding: padding ?? const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: gradientColors == null 
-            ? AppTheme.cardColor.withOpacity(0.8) 
+        color: gradientColors == null
+            ? AppTheme.cardColor.withOpacity(0.8)
             : null,
         gradient: gradientColors != null
             ? LinearGradient(

@@ -1,4 +1,4 @@
-import 'package:ethich_finc_task/data/models/github_user.dart';
+import 'package:ethic_fin_task/data/models/github_user.dart';
 
 abstract class GithubSearchState {
   final List<String> recentSearches;

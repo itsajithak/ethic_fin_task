@@ -1,30 +1,27 @@
+import 'package:ethic_fin_task/core/theme/app_theme.dart';
+import 'package:ethic_fin_task/core/utils/date_formatter.dart';
+import 'package:ethic_fin_task/data/models/github_repo.dart';
+import 'package:ethic_fin_task/data/repositories/github_repository.dart';
+import 'package:ethic_fin_task/logic/blocs/github_repos/github_repos_bloc.dart';
+import 'package:ethic_fin_task/logic/blocs/github_repos/github_repos_event.dart';
+import 'package:ethic_fin_task/logic/blocs/github_repos/github_repos_state.dart';
+import 'package:ethic_fin_task/presentation/widgets/glass_card.dart';
+import 'package:ethic_fin_task/presentation/widgets/shimmer_loading.dart';
+import 'package:ethic_fin_task/presentation/widgets/state_widgets.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:ethich_finc_task/core/theme/app_theme.dart';
-import 'package:ethich_finc_task/core/utils/date_formatter.dart';
-import 'package:ethich_finc_task/data/models/github_repo.dart';
-import 'package:ethich_finc_task/data/repositories/github_repository.dart';
-import 'package:ethich_finc_task/logic/blocs/github_repos/github_repos_bloc.dart';
-import 'package:ethich_finc_task/logic/blocs/github_repos/github_repos_event.dart';
-import 'package:ethich_finc_task/logic/blocs/github_repos/github_repos_state.dart';
-import 'package:ethich_finc_task/presentation/widgets/glass_card.dart';
-import 'package:ethich_finc_task/presentation/widgets/shimmer_loading.dart';
-import 'package:ethich_finc_task/presentation/widgets/state_widgets.dart';
 
 class ReposScreen extends StatelessWidget {
   final String username;
 
-  const ReposScreen({
-    super.key,
-    required this.username,
-  });
+  const ReposScreen({super.key, required this.username});
 
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) => GithubReposBloc(
-        repository: context.read<GithubRepository>(),
-      )..add(FetchRepos(username)),
+      create: (context) =>
+          GithubReposBloc(repository: context.read<GithubRepository>())
+            ..add(FetchRepos(username)),
       child: _ReposScreenView(username: username),
     );
   }
@@ -69,10 +66,11 @@ class _ReposScreenView extends StatelessWidget {
             builder: (context, state) {
               if (state is GithubReposLoading) {
                 return const Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 16.0, vertical: 12.0),
-                  child: SingleChildScrollView(
-                    child: ShimmerRepoList(),
+                  padding: EdgeInsets.symmetric(
+                    horizontal: 16.0,
+                    vertical: 12.0,
                   ),
+                  child: SingleChildScrollView(child: ShimmerRepoList()),
                 );
               } else if (state is GithubReposFailure) {
                 return ErrorStateWidget(
@@ -111,7 +109,10 @@ class _ReposScreenView extends StatelessWidget {
                     // Repository List
                     Expanded(
                       child: ListView.builder(
-                        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 16,
+                          vertical: 8,
+                        ),
                         itemCount: state.repos.length,
                         itemBuilder: (context, index) {
                           final repo = state.repos[index];
@@ -150,7 +151,9 @@ class _ReposScreenView extends StatelessWidget {
             isSelected: currentSortBy == SortBy.stars,
             onTap: () {
               if (currentSortBy != SortBy.stars) {
-                context.read<GithubReposBloc>().add(const SortRepos(SortBy.stars));
+                context.read<GithubReposBloc>().add(
+                  const SortRepos(SortBy.stars),
+                );
               }
             },
           ),
@@ -161,7 +164,9 @@ class _ReposScreenView extends StatelessWidget {
             isSelected: currentSortBy == SortBy.recentlyUpdated,
             onTap: () {
               if (currentSortBy != SortBy.recentlyUpdated) {
-                context.read<GithubReposBloc>().add(const SortRepos(SortBy.recentlyUpdated));
+                context.read<GithubReposBloc>().add(
+                  const SortRepos(SortBy.recentlyUpdated),
+                );
               }
             },
           ),
@@ -192,13 +197,17 @@ class _ReposScreenView extends StatelessWidget {
             Icon(
               icon,
               size: 14,
-              color: isSelected ? AppTheme.backgroundColor : AppTheme.secondaryText,
+              color: isSelected
+                  ? AppTheme.backgroundColor
+                  : AppTheme.secondaryText,
             ),
             const SizedBox(width: 4),
             Text(
               label,
               style: TextStyle(
-                color: isSelected ? AppTheme.backgroundColor : AppTheme.secondaryText,
+                color: isSelected
+                    ? AppTheme.backgroundColor
+                    : AppTheme.secondaryText,
                 fontSize: 12,
                 fontWeight: FontWeight.bold,
               ),
@@ -267,8 +276,9 @@ class _RepoListItem extends StatelessWidget {
               ),
             ],
           ),
-          
-          if (repo.description != null && repo.description!.trim().isNotEmpty) ...[
+
+          if (repo.description != null &&
+              repo.description!.trim().isNotEmpty) ...[
             const SizedBox(height: 8),
             Text(
               repo.description!,
@@ -281,12 +291,13 @@ class _RepoListItem extends StatelessWidget {
               overflow: TextOverflow.ellipsis,
             ),
           ],
-          
+
           const SizedBox(height: 16),
-          
+
           Row(
             children: [
-              if (repo.language != null && repo.language!.trim().isNotEmpty) ...[
+              if (repo.language != null &&
+                  repo.language!.trim().isNotEmpty) ...[
                 _buildLanguageBadge(repo.language!),
                 const SizedBox(width: 16),
               ],

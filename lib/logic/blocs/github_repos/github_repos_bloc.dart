@@ -1,6 +1,7 @@
+import 'package:ethic_fin_task/data/models/github_repo.dart';
+import 'package:ethic_fin_task/data/repositories/github_repository.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:ethich_finc_task/data/models/github_repo.dart';
-import 'package:ethich_finc_task/data/repositories/github_repository.dart';
+
 import 'github_repos_event.dart';
 import 'github_repos_state.dart';
 
@@ -8,8 +9,8 @@ class GithubReposBloc extends Bloc<GithubReposEvent, GithubReposState> {
   final GithubRepository _repository;
 
   GithubReposBloc({required GithubRepository repository})
-      : _repository = repository,
-        super(const GithubReposInitial()) {
+    : _repository = repository,
+      super(const GithubReposInitial()) {
     on<FetchRepos>(_onFetchRepos);
     on<SortRepos>(_onSortRepos);
   }
@@ -29,10 +30,7 @@ class GithubReposBloc extends Bloc<GithubReposEvent, GithubReposState> {
     }
   }
 
-  void _onSortRepos(
-    SortRepos event,
-    Emitter<GithubReposState> emit,
-  ) {
+  void _onSortRepos(SortRepos event, Emitter<GithubReposState> emit) {
     final currentState = state;
     if (currentState is GithubReposSuccess) {
       final sorted = _sortRepos(currentState.repos, event.sortBy);

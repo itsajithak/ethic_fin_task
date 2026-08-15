@@ -1,5 +1,6 @@
+import 'package:ethic_fin_task/core/theme/app_theme.dart';
 import 'package:flutter/material.dart';
-import 'package:ethich_finc_task/core/theme/app_theme.dart';
+
 import 'glass_card.dart';
 
 class WelcomeStateWidget extends StatelessWidget {
@@ -25,9 +26,9 @@ class WelcomeStateWidget extends StatelessWidget {
           const SizedBox(height: 16),
           Text(
             'Explore GitHub',
-            style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                  fontWeight: FontWeight.w800,
-                ),
+            style: Theme.of(
+              context,
+            ).textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.w800),
           ),
           const SizedBox(height: 8),
           Text(
@@ -45,11 +46,7 @@ class ErrorStateWidget extends StatelessWidget {
   final String errorMessage;
   final VoidCallback? onRetry;
 
-  const ErrorStateWidget({
-    super.key,
-    required this.errorMessage,
-    this.onRetry,
-  });
+  const ErrorStateWidget({super.key, required this.errorMessage, this.onRetry});
 
   @override
   Widget build(BuildContext context) {
@@ -72,17 +69,17 @@ class ErrorStateWidget extends StatelessWidget {
               Text(
                 'Something went wrong',
                 style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                      color: AppTheme.errorColor,
-                      fontWeight: FontWeight.bold,
-                    ),
+                  color: AppTheme.errorColor,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
               const SizedBox(height: 12),
               Text(
                 cleanMessage,
                 textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                      color: AppTheme.secondaryText,
-                    ),
+                style: Theme.of(
+                  context,
+                ).textTheme.bodyMedium?.copyWith(color: AppTheme.secondaryText),
               ),
               if (onRetry != null) ...[
                 const SizedBox(height: 24),
@@ -130,9 +127,9 @@ class EmptyStateWidget extends StatelessWidget {
             const SizedBox(height: 16),
             Text(
               title,
-              style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                    fontWeight: FontWeight.bold,
-                  ),
+              style: Theme.of(
+                context,
+              ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 8),
             Text(

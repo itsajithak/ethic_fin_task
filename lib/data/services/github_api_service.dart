@@ -1,21 +1,22 @@
 import 'package:dio/dio.dart';
-import 'package:ethich_finc_task/core/errors/exceptions.dart';
-import 'package:ethich_finc_task/data/models/github_user.dart';
-import 'package:ethich_finc_task/data/models/github_repo.dart';
+import 'package:ethic_fin_task/core/errors/exceptions.dart';
+import 'package:ethic_fin_task/data/models/github_repo.dart';
+import 'package:ethic_fin_task/data/models/github_user.dart';
 
 class GithubApiService {
   final Dio _dio;
 
-  GithubApiService({Dio? dio}) : _dio = dio ?? Dio(
-    BaseOptions(
-      baseUrl: 'https://api.github.com',
-      connectTimeout: const Duration(seconds: 10),
-      receiveTimeout: const Duration(seconds: 10),
-      headers: {
-        'Accept': 'application/vnd.github.v3+json',
-      },
-    ),
-  );
+  GithubApiService({Dio? dio})
+    : _dio =
+          dio ??
+          Dio(
+            BaseOptions(
+              baseUrl: 'https://api.github.com',
+              connectTimeout: const Duration(seconds: 10),
+              receiveTimeout: const Duration(seconds: 10),
+              headers: {'Accept': 'application/vnd.github.v3+json'},
+            ),
+          );
 
   Future<GithubUser> getUserProfile(String username) async {
     try {
@@ -71,7 +72,9 @@ class GithubApiService {
         }
         return ServerException('Access forbidden: ${response.statusMessage}');
       } else if (statusCode != null && statusCode >= 500) {
-        return ServerException('Internal Server Error. Please try again later.');
+        return ServerException(
+          'Internal Server Error. Please try again later.',
+        );
       }
     }
 

@@ -1,6 +1,6 @@
+import 'package:ethic_fin_task/core/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:shimmer/shimmer.dart';
-import 'package:ethich_finc_task/core/theme/app_theme.dart';
 
 class ShimmerContainer extends StatelessWidget {
   final double width;
