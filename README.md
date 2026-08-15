@@ -1,4 +1,4 @@
-# ethich_finc_task
+# ethic_fin_task
 
 A new Flutter project.
 
